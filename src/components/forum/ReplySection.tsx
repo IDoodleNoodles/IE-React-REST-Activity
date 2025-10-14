@@ -18,7 +18,6 @@ const ReplySection: React.FC<ReplySectionProps> = ({
   const [newReply, setNewReply] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Load replies from localStorage on component mount
   React.useEffect(() => {
     const savedReplies = localStorage.getItem(`replies_${postId}`);
     if (savedReplies) {
@@ -30,15 +29,11 @@ const ReplySection: React.FC<ReplySectionProps> = ({
     }
   }, [postId]);
 
-  // Save replies to localStorage whenever replies change
   React.useEffect(() => {
     if (replies.length > 0) {
       localStorage.setItem(`replies_${postId}`, JSON.stringify(replies));
     }
   }, [replies, postId]);
-
-  // Note: Since there's no API endpoint to fetch replies for a specific post,
-  // we'll manage replies locally with localStorage persistence.
 
   const handleSubmitReply = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,9 +43,8 @@ const ReplySection: React.FC<ReplySectionProps> = ({
     try {
       const response = await ForumAPI.replyToPost(currentUser.id, postId, newReply.trim());
       if (response.success) {
-        // Since we don't have a reply fetch endpoint, we'll add the reply locally
         const localReply: Reply = {
-          id: Date.now(), // Temporary ID
+          id: Date.now(),
           post_id: postId,
           user_id: currentUser.id,
           user_name: currentUser.username,

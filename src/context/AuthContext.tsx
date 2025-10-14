@@ -12,7 +12,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Load user from localStorage on component mount
   useEffect(() => {
     const savedUser = localStorage.getItem('forumUser');
     if (savedUser) {
@@ -23,7 +22,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         localStorage.removeItem('forumUser');
       }
     } else {
-      // AUTO-LOGIN: Skip registration with a mock user
       const mockUser: User = {
         id: 999,
         username: 'TestUser_Dev'
